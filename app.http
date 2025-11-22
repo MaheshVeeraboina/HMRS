@@ -1,0 +1,79 @@
+POST http://localhost:3000/login/
+Content-Type: application/json
+
+{
+  "email": "ravi@example.com",
+  "password": "ravi12345"
+}
+
+####
+
+### After login, copy the jwtToken and paste below:
+# Authorization: Bearer <your token>
+
+GET http://localhost:3000/employees/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2MzgzNTE5Mn0.r1gcD5GlTkSpYllfyyo5RyZj-9MV6dEnzsq62twtwOA
+
+#####
+
+GET http://localhost:3000/teams/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2MzgzNTE5Mn0.r1gcD5GlTkSpYllfyyo5RyZj-9MV6dEnzsq62twtwOA
+
+### 
+
+POST http://localhost:3000/register/
+Content-Type: application/json
+
+{
+  "name": "Ravi Kumar",
+  "email": "ravi@example.com",
+  "password": "ravi12345",
+  "role": "employee"
+}
+
+#####
+
+POST http://localhost:3000/teams/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2MzgzNTE5Mn0.r1gcD5GlTkSpYllfyyo5RyZj-9MV6dEnzsq62twtwOA
+Content-Type: application/json
+
+{
+  "teamName": "Engineering"
+}
+
+#####
+
+POST http://localhost:3000/assign/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "teamId": 1
+}
+
+#####
+
+GET http://localhost:3000/teams/1/employees/
+Authorization: Bearer {{token}}
+
+#####
+
+DELETE http://localhost:3000/assign/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "teamId": 1
+}
+
+#####
+
+DELETE http://localhost:3000/teams/1/
+Authorization: Bearer {{token}}
+
+#####
+
+DELETE http://localhost:3000/users/2/
+Authorization: Bearer {{token}}
